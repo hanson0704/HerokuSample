@@ -1,0 +1,58 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between">
+    <h4><%= @complaint.title %></h4>
+    <span class="badge badge-<%= @complaint.status %>">
+      <%= @complaint.status.capitalize %>
+    </span>
+  </div>
+
+  <div class="card-body">
+    <p><strong>Category:</strong> <%= @complaint.category.name %></p>
+    <p><strong>Description:</strong> <%= @complaint.description %></p>
+    <p><strong>User:</strong> <%= @complaint.user.email %></p>
+
+    <% if @complaint.assignment %>
+      <div class="alert alert-info">
+        <strong>Assigned by:</strong>
+        <%= @complaint.assignment.admin.email %><br>
+
+        <strong>Note:</strong>
+        <%= @complaint.assignment.note %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="card-footer">
+
+    <% if current_user.admin? %>
+
+      <% if @complaint.assignment.nil? %>
+        <%= link_to "Assign",
+              new_complaint_assignment_path(@complaint),
+              class: "btn btn-warning" %>
+      <% else %>
+        <%= link_to "Edit Assignment",
+              edit_complaint_assignment_path(@complaint),
+              class: "btn btn-secondary" %>
+      <% end %>
+
+      <% Complaint::STATUSES.each do |s| %>
+      <%= link_to s.capitalize,
+        update_status_complaint_path(@complaint, status: s),
+        data: { turbo_method: :patch },
+        class: "btn btn-sm btn-outline-dark" %>
+      <% end %>
+
+    <% end %>
+
+    <%= link_to "Edit", edit_complaint_path(@complaint),
+          class: "btn btn-outline-primary" %>
+
+    <%= link_to "Delete", complaint_path(@complaint),
+          method: :delete,
+          data: { confirm: "Are you sure?" },
+          class: "btn btn-outline-danger" %>
+
+    <%= link_to "Back", complaints_path, class: "btn btn-light" %>
+  </div>
+</div>

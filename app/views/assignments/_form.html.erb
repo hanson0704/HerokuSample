@@ -1,0 +1,22 @@
+<div class="card p-4">
+
+  <%= form_with model: [@complaint, @complaint.assignment || Assignment.new] do |f| %>
+
+    <% if assignment.errors.any? %>
+      <div class="alert alert-danger">
+        <% assignment.errors.full_messages.each do |m| %>
+          <p><%= m %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <%= f.label :note, "Admin Note" %>
+      <%= f.text_area :note, class: "form-control" %>
+    </div>
+
+    <%= f.submit "Save", class: "btn btn-warning" %>
+
+  <% end %>
+
+</div>

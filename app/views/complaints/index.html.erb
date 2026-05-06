@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Complaints</h2>
+  <%= link_to "New Complaint", new_complaint_path, class: "btn btn-primary" %>
+</div>
+
+<table class="table table-bordered table-hover bg-white">
+  <thead class="table-dark">
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Status</th>
+      <% if current_user.admin? %><th>User</th><% end %>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @complaints.each do |c| %>
+      <tr>
+        <td><%= c.id %></td>
+        <td><%= c.title %></td>
+        <td><%= c.category.name %></td>
+        <td>
+  <span class="badge 
+    <%= case c.status
+        when "pending" then "bg-warning text-dark"
+        when "assigned" then "bg-primary"
+        when "resolved" then "bg-success"
+        when "rejected" then "bg-danger"
+        end %>">
+    <%= c.status.capitalize %>
+  </span>
+</td>
+
+        <% if current_user.admin? %>
+          <td><%= c.user.email %></td>
+        <% end %>
+
+        <td><%= c.created_at.strftime("%d %b %Y") %></td>
+
+        <td>
+          <%= link_to "View", complaint_path(c),
+                class: "btn btn-sm btn-outline-primary" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

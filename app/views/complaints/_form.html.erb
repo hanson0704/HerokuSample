@@ -1,0 +1,33 @@
+<div class="card p-4">
+
+  <%= form_with model: complaint do |f| %>
+
+    <% if complaint.errors.any? %>
+      <div class="alert alert-danger">
+        <% complaint.errors.full_messages.each do |msg| %>
+          <p><%= msg %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <%= f.label :title %>
+      <%= f.text_field :title, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :category_id, "Category" %>
+      <%= f.collection_select :category_id, @categories, :id, :name,
+            { prompt: "Select" }, class: "form-select" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :description %>
+      <%= f.text_area :description, class: "form-control" %>
+    </div>
+
+    <%= f.submit class: "btn btn-primary" %>
+
+  <% end %>
+
+</div>
